@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lavly – Yhteistyö / mediakortti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,600;1,400;1,600&family=Varela+Round&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #f1ede5;
+    --cream-soft: #f8f6f1;
+    --lila: #c4c4f0;
+    --lila-light: #eaeafb;
+    --lila-dark: #9090cc;
+    --lila-deep: #6a6ab0;
+    --rose: #f4a7b9;
+    --rose-light: #fde8ef;
+    --rose-dark: #d6789a;
+    --text: #20203c;
+    --text-soft: #6a6a86;
+    --text-faint: #9a9ab0;
+    --white: #ffffff;
+    --border: rgba(32,32,60,0.10);
+    --shadow: 0 10px 40px rgba(32,32,60,0.08);
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --radius-pill: 9999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Varela Round', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Libre Caslon Text', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lila-deep);
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+
+  a { color: inherit; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAV ============ */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    padding: 1rem 1.5rem 0;
+  }
+  nav {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.6rem 0.6rem 1.4rem;
+    background: rgba(241,237,229,0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 24px rgba(32,32,60,0.06);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .nav-logo img { height: 26px; width: auto; display: block; }
+  .nav-links {
+    display: flex;
+    gap: 0.1rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-soft);
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-pill);
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: rgba(196,196,240,0.35); color: var(--text); }
+  .nav-cta {
+    background: var(--lila);
+    color: var(--text) !important;
+    padding: 0.6rem 1.3rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(144,144,204,0.45); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span { width: 20px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-drawer {
+    display: none;
+    flex-direction: column;
+    gap: 0.2rem;
+    max-width: 1180px;
+    margin: 0.5rem auto 0;
+    padding: 0.75rem 1.2rem 1rem;
+    background: rgba(241,237,229,0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 24px rgba(32,32,60,0.08);
+  }
+  .nav-drawer.open { display: flex; }
+  .nav-drawer a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-drawer a:hover, .nav-drawer a:active { background: var(--lila-light); color: var(--text); }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: 1180px;
+    margin: 1rem auto 0;
+    padding: 1.5rem 1.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+  }
+
+  .hero-text { text-align: left; }
+  @media (max-width: 860px) { .hero-text { text-align: center; } }
+
+  .hero-logo { width: min(140px, 36vw); margin: 0 0 1.6rem; }
+  @media (max-width: 860px) { .hero-logo { margin: 0 auto 1.6rem; } }
+
+  .hero h1 {
+    font-style: italic;
+    color: var(--text);
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+  }
+
+  .hero p {
+    color: var(--text-soft);
+    font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+    max-width: 440px;
+    margin: 0 0 1.8rem;
+  }
+  @media (max-width: 860px) { .hero p { margin: 0 auto 1.8rem; } }
+
+  .hero-socials {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.7rem;
+  }
+  @media (max-width: 860px) { .hero-socials { justify-content: center; } }
+  .hero-socials a {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--lila-light);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-socials a:hover { background: var(--lila); transform: translateY(-2px); }
+  .hero-socials svg { width: 20px; height: 20px; fill: var(--lila-deep); }
+
+  .hero-doc-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lila-deep);
+    background: var(--lila-light);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    aspect-ratio: 3 / 4;
+  }
+  .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ============ MAIN / SECTIONS ============ */
+  main { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+  section { padding: 6.5rem 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head { max-width: 680px; margin-bottom: 3rem; }
+  .section-head h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+    font-style: italic;
+  }
+  .section-head p { color: var(--text-soft); margin-top: 1rem; font-size: 1.02rem; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+  .lede {
+    font-size: 1.06rem;
+    color: var(--text-soft);
+  }
+  .lede + .lede { margin-top: 1rem; }
+
+  /* ============ ABOUT (section 2) ============ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .puppy-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+  }
+  .puppy-strip img, .puppy-strip video {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: #000;
+  }
+  @media (max-width: 700px) {
+    .puppy-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ============ INVITE PANEL (section 3) ============ */
+  .invite-panel {
+    background: linear-gradient(135deg, var(--lila-light) 0%, var(--cream-soft) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 3.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .invite-panel::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url('il_tassu.png'), url('il_tassu2.png'), url('il_tassu.png');
+    background-repeat: no-repeat;
+    background-size: 46px, 36px, 40px;
+    background-position: 6% 20%, 92% 30%, 12% 82%;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .invite-panel h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-style: italic; max-width: 720px; margin: 0 auto 1.2rem; position: relative; }
+  .invite-panel p { max-width: 640px; margin: 0 auto 0.9rem; color: var(--text-soft); position: relative; }
+  @media (max-width: 700px) {
+    .invite-panel { padding: 2.5rem 1.3rem; }
+  }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--lila);
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 1.6rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-pill:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(144,144,204,0.4); }
+
+  /* ============ AUDIENCE (section 4) ============ */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+  }
+  @media (max-width: 860px) { .audience-grid { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem 2.2rem 2.4rem;
+    box-shadow: var(--shadow);
+  }
+  .stat-card h3 { font-style: normal; font-size: 1.05rem; margin-bottom: 1.4rem; }
+
+  .bar-row { margin-bottom: 1.1rem; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.88rem; font-weight: 700; margin-bottom: 0.4rem;
+  }
+  .bar-track {
+    height: 10px;
+    background: var(--lila-light);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--lila-dark), var(--rose-dark));
+  }
+
+  .audience-quote {
+    grid-column: 1 / -1;
+    background: var(--lila-light);
+    border-radius: var(--radius-md);
+    padding: 1.6rem 2rem;
+    font-style: italic;
+    font-family: 'Libre Caslon Text', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* ============ SATISFACTION (part of section 4/5) ============ */
+  .satisfaction-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+  }
+  @media (max-width: 860px) { .satisfaction-grid { grid-template-columns: 1fr; } }
+
+  .score-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 2.4rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .score-big {
+    font-family: 'Libre Caslon Text', serif;
+    font-size: 4.2rem;
+    font-style: italic;
+    color: var(--lila-deep);
+    line-height: 1;
+  }
+  .score-sub { color: var(--text-soft); font-size: 0.92rem; margin-top: 0.6rem; }
+  .score-divider { height: 1px; background: var(--border); margin: 1.6rem 0; }
+  .score-indicator { font-family: 'Libre Caslon Text', serif; font-size: 2.6rem; font-style: italic; color: var(--rose-dark); }
+  .score-indicator + .score-sub { font-size: 0.82rem; }
+
+  .dist-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 2.2rem;
+  }
+  .dist-card h3 { font-style: normal; font-size: 1rem; margin-bottom: 1.6rem; }
+  .dist-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    height: 170px;
+  }
+  .dist-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .dist-bar .val { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-soft); }
+  .dist-bar .col {
+    width: 100%;
+    border-radius: 8px 8px 3px 3px;
+    background: var(--lila-light);
+  }
+  .dist-bar .face { margin-top: 0.5rem; font-size: 1.1rem; }
+  .dist-bar.top .val { color: var(--lila-deep); }
+  .dist-bar.top .col { background: linear-gradient(180deg, var(--lila), var(--lila-dark)); }
+
+  /* ============ TESTIMONIALS (carousel) ============ */
+  .carousel {
+    display: flex;
+    align-items: stretch;
+    gap: 1.2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.4rem 0.2rem 1.4rem;
+    scrollbar-width: thin;
+  }
+  .carousel::-webkit-scrollbar { height: 6px; }
+  .carousel::-webkit-scrollbar-thumb { background: var(--lila); border-radius: 10px; }
+
+  .testimonial-card {
+    scroll-snap-align: start;
+    flex: 0 0 clamp(260px, 32vw, 340px);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.8rem;
+    box-shadow: var(--shadow);
+    font-size: 0.94rem;
+    color: var(--text-soft);
+    font-style: italic;
+  }
+  .testimonial-card .quote-mark { font-family: 'Libre Caslon Text', serif; font-size: 2rem; color: var(--lila); line-height: 0.5; display: block; margin-bottom: 0.8rem; font-style: normal; }
+
+  .carousel-hint {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    text-align: right;
+    margin-top: -0.6rem;
+  }
+
+  /* ============ SOCIAL DATA (section 5) ============ */
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+  }
+  @media (max-width: 860px) { .social-grid { grid-template-columns: 1fr; } }
+
+  .social-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 2.4rem;
+  }
+  .social-card .platform {
+    display: flex; align-items: center; gap: 0.7rem;
+    margin-bottom: 1.8rem;
+  }
+  .platform-icon {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--lila-light);
+  }
+  .platform-icon svg { width: 19px; height: 19px; fill: var(--lila-deep); }
+  .platform-name { font-family: 'Libre Caslon Text', serif; font-size: 1.2rem; font-style: italic; }
+
+  .social-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.6rem;
+  }
+  .social-stat .num { font-size: 1.7rem; font-weight: 700; font-family: 'Libre Caslon Text', serif; }
+  .social-stat .lbl { font-size: 0.78rem; color: var(--text-soft); margin-top: 0.2rem; }
+
+  .content-split { margin-top: 1.4rem; }
+  .content-split .bar-label { font-size: 0.82rem; font-weight: 500; }
+
+  .note-box {
+    background: var(--lila-light);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    font-size: 0.86rem;
+    color: var(--text);
+    margin-top: 1.4rem;
+  }
+
+  .updated-note {
+    font-size: 0.76rem;
+    color: var(--text-faint);
+    margin-top: 1.2rem;
+    text-align: right;
+  }
+
+  .extra-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+  }
+  @media (max-width: 700px) { .extra-highlights { grid-template-columns: 1fr; } }
+  .highlight-pill {
+    background: var(--cream-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.3rem 1.4rem;
+    font-size: 0.88rem;
+  }
+  .highlight-pill strong { display: block; font-family: 'Libre Caslon Text', serif; font-size: 1.3rem; font-style: italic; margin-bottom: 0.3rem; color: var(--lila-deep); }
+
+  /* ============ MISSA JA MITEN (section 6) ============ */
+  .collab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .collab-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .collab-item .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--lila-deep);
+    flex-shrink: 0;
+  }
+  .collab-item.open { background: var(--lila-light); border-color: transparent; }
+  .collab-item.open .dot { background: var(--rose-dark); }
+
+  .cities-panel {
+    margin-top: 2.5rem;
+    background: var(--cream-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem 2.4rem;
+  }
+  .city-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .city-chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.45rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .city-chip.popup { background: var(--lila-light); font-weight: 500; }
+  .city-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+
+  .invite-question {
+    margin-top: 2.2rem;
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  /* ============ PAST COLLABS (section 7) ============ */
+  .video-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .video-highlights { grid-template-columns: 1fr; } }
+
+  .video-card {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .video-embed {
+    background: var(--white);
+    aspect-ratio: 9 / 16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .video-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .video-caption { padding: 1.2rem 1.4rem 1.4rem; }
+
+  /* Static Instagram thumbnail + play button (avoids Instagram's own embed pillarboxing) */
+  .ig-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    text-decoration: none;
+    background: #000;
+  }
+  .ig-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ig-thumb .play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .ig-thumb .play-btn::after {
+    content: '';
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent var(--lila-deep);
+    margin-left: 4px;
+  }
+  .ig-thumb:hover .play-btn { transform: translate(-50%, -50%) scale(1.08); }
+  .ig-thumb .ig-badge {
+    position: absolute;
+    top: 0.8rem; right: 0.8rem;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ig-thumb .ig-badge svg { width: 15px; height: 15px; fill: #fff; }
+  .video-caption .views { font-size: 1.3rem; font-family: 'Libre Caslon Text', serif; font-style: italic; color: var(--lila-deep); }
+  .video-caption .title { font-size: 0.86rem; color: var(--text-soft); margin-top: 0.2rem; }
+
+  .campaign-carousel .testimonial-card { font-style: normal; }
+  .campaign-card {
+    scroll-snap-align: start;
+    flex: 0 0 clamp(260px, 30vw, 320px);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .campaign-card .thumb {
+    height: 130px;
+    background: linear-gradient(135deg, var(--rose-light), var(--lila-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+  .campaign-card .thumb-video {
+    background: #fafafa;
+    aspect-ratio: 9 / 16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .campaign-card .thumb-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .campaign-card .thumb-video iframe { width: 100%; height: 100%; border: none; display: block; }
+  .campaign-card .body { padding: 1.1rem 1.2rem 1.3rem; }
+  .campaign-card .body h4 { font-family: 'Libre Caslon Text', serif; font-style: italic; font-size: 1.02rem; margin-bottom: 0.3rem; }
+  .campaign-card .body p { font-size: 0.82rem; color: var(--text-soft); }
+
+  /* ============ CONTACT (section 8) ============ */
+  .contact-panel {
+    background: linear-gradient(135deg, var(--text) 0%, #34345c 100%);
+    border-radius: var(--radius-lg);
+    padding: 4rem 3rem;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 860px) { .contact-panel { grid-template-columns: 1fr; padding: 2.8rem 1.8rem; } }
+
+  .contact-panel::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url('il_tassu2.png');
+    background-repeat: no-repeat;
+    background-size: 300px;
+    background-position: 110% 120%;
+    opacity: 0.08;
+  }
+
+  .contact-panel h2 { font-style: italic; font-size: clamp(1.8rem, 3.6vw, 2.6rem); position: relative; }
+  .contact-panel p.lede-white { color: rgba(255,255,255,0.75); margin-top: 1rem; position: relative; max-width: 440px; }
+
+  .contact-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-md);
+    padding: 1.8rem 2rem;
+    position: relative;
+  }
+  .contact-row { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 0; }
+  .contact-row + .contact-row { border-top: 1px solid rgba(255,255,255,0.14); }
+  .contact-row .ico {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--lila);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-row .ico svg { width: 17px; height: 17px; fill: var(--text); }
+  .contact-row .txt { min-width: 0; }
+  .contact-row .txt .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); }
+  .contact-row .txt .v { font-weight: 700; text-decoration: none; color: #fff; overflow-wrap: break-word; word-break: break-word; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+  footer .fl { height: 22px; width: auto; margin: 0 auto 0.6rem; }
+
+  @media (max-width: 700px) {
+    section { padding: 4rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <nav>
+    <a href="#hero" class="nav-logo"><img src="lavly_logo_new.png" alt="Lavly" /></a>
+    <ul class="nav-links">
+      <li><a href="#some">Somekanavat</a></li>
+      <li><a href="#kavijat">Kävijät</a></li>
+      <li><a href="#missa-ja-miten">Missä ja miten</a></li>
+      <li><a href="#aiemmat">Aiemmat yhteistyöt</a></li>
+      <li><a href="#mika-on-lavly">Lavly &amp; pentujooga</a></li>
+    </ul>
+    <a href="#yhteystiedot" class="nav-cta" style="margin-right:0.4rem;">Ota yhteyttä</a>
+    <button class="hamburger" aria-label="Avaa valikko" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#some" onclick="closeMenu()">Somekanavat</a>
+    <a href="#kavijat" onclick="closeMenu()">Kävijät</a>
+    <a href="#missa-ja-miten" onclick="closeMenu()">Missä ja miten</a>
+    <a href="#aiemmat" onclick="closeMenu()">Aiemmat yhteistyöt</a>
+    <a href="#mika-on-lavly" onclick="closeMenu()">Lavly &amp; pentujooga</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-text">
+    <div class="hero-doc-tag">Yhteistyö &ndash; mediakortti</div>
+    <img src="lavly_logo_new.png" alt="Lavly" class="hero-logo" />
+    <h1>Näy ympäristössä, jossa ihmiset hymyilevät aidosti.</h1>
+    <p>Lavlyn pentujooga yhdistää hyvinvoinnin, eläinrakkauden ja elämyksellisen sisällön &mdash; ja tarjoaa brändeille mahdollisuuden näkyä lämpimässä, aidossa ympäristössä.</p>
+    <div class="hero-socials">
+      <a href="https://instagram.com/lavly.fi" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg>
+      </a>
+      <a href="https://tiktok.com/@lavly.fi" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.2a3 3 0 1 1-2.1-2.86V9.06a6.2 6.2 0 1 0 5.3 6.14V8.34a7.9 7.9 0 0 0 4.6 1.47V6.6a4.6 4.6 0 0 1-4.6-4.6Z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <video src="lavly_hero_video.mp4" autoplay muted loop playsinline></video>
+  </div>
+</div>
+
+<main>
+
+  <!-- SECTION: KUTSU YHTEISTYÖHÖN -->
+  <section id="yhteistyo">
+    <div class="invite-panel">
+      <span class="eyebrow" style="text-align:center;">Yhteistyö</span>
+      <h2>Haluamme kutsua juuri teidät mukaan yhteistyöhön!</h2>
+      <p>Lavly etsii uusia yhteistyökumppaneita mukaan luomaan entistäkin ihanampia ja mieleenpainuvampia pentujoogaelämyksiä.</p>
+      <p>Lavly tarjoaa brändeille mahdollisuuden näkyä erottuvassa elämyksessä, jossa hyvinvointi, eläinrakkaus ja positiivinen asiakaskokemus yhdistyvät luontevasti. Konsepti luo ympäristön, jossa brändi voidaan tuoda esiin aidosti, mieleenpainuvasti ja sisällöllisesti kiinnostavalla tavalla.</p>
+      <a href="#yhteystiedot" class="btn-pill">Jutellaan lisää &rarr;</a>
+    </div>
+    <div class="puppy-strip">
+      <video src="pentu_video1.mp4" autoplay muted loop playsinline></video>
+      <video src="pentu_video2.mp4" autoplay muted loop playsinline></video>
+      <video src="pentu_video3.mp4" autoplay muted loop playsinline></video>
+      <video src="pentu_video4.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SOMEKANAVAT JA DATA -->
+  <section id="some">
+    <div class="section-head">
+      <span class="eyebrow">Digitaalinen näkyvyys</span>
+      <h2>Somekanavat ja data</h2>
+      <p>Lavlyn tärkeimmät somekanavat ovat Instagram ja TikTok, joissa jaamme lyhytvideoita, tunnelmakuvia, asiakaskokemuksia sekä sisältöä pentujoogatunneilta. Sisältömme rakentuu pentujoogan tunnelman, suloisten pentujen, osallistujien kokemusten ja hyvän mielen hetkien ympärille &mdash; visuaalinen ja helposti lähestyttävä sisältö herättää vahvasti tunteita, minkä ansiosta julkaisut keräävät luontaisesti katseluita, reaktioita ja jakoja.</p>
+    </div>
+
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="platform">
+          <div class="platform-icon"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></div>
+          <div class="platform-name">Instagram</div>
+        </div>
+        <div class="social-stats">
+          <div class="social-stat"><div class="num">10 627</div><div class="lbl">Seuraajat</div></div>
+          <div class="social-stat"><div class="num">502 547</div><div class="lbl">Näyttökerrat / 30 pv</div></div>
+          <div class="social-stat"><div class="num">121 202</div><div class="lbl">Katsojat</div></div>
+          <div class="social-stat"><div class="num">62,5 %</div><div class="lbl">Katseluista ei&#8209;seuraajilta</div></div>
+        </div>
+        <div class="content-split">
+          <div class="bar-row">
+            <div class="bar-label"><span>Tarinat</span><span>77,6 %</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:77.6%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Kelat</span><span>22,3 %</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:22.3%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Julkaisut</span><span>0,2 %</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:0.2%"></div></div>
+          </div>
+        </div>
+        <div class="updated-note">Tiedot päivitetty 16.9.2026</div>
+      </div>
+
+      <div class="social-card">
+        <div class="platform">
+          <div class="platform-icon"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.2a3 3 0 1 1-2.1-2.86V9.06a6.2 6.2 0 1 0 5.3 6.14V8.34a7.9 7.9 0 0 0 4.6 1.47V6.6a4.6 4.6 0 0 1-4.6-4.6Z"/></svg></div>
+          <div class="platform-name">TikTok</div>
+        </div>
+        <div class="social-stats">
+          <div class="social-stat"><div class="num">7 399</div><div class="lbl">Seuraajat</div></div>
+          <div class="social-stat"><div class="num">363,3 t</div><div class="lbl">Näyttökerrat / 60 pv</div></div>
+          <div class="social-stat"><div class="num">141,4 t</div><div class="lbl">Katsojat / 60 pv</div></div>
+          <div class="social-stat"><div class="num">25,8 t</div><div class="lbl">Uudet katsojat</div></div>
+        </div>
+        <div class="content-split">
+          <div class="bar-row">
+            <div class="bar-label"><span>Naiset</span><span>79 %</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:79%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Miehet</span><span>15 %</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          Uusia katsojia löytyi <strong>+25,8 t (+85,2 %)</strong> ja kommentit kasvoivat peräti <strong>+148,9 %</strong> viimeisen 60 päivän aikana. Julkaisut keräsivät yhteensä <strong>363,3 t</strong> näyttökertaa.
+        </div>
+        <div class="updated-note">Tiedot päivitetty 16.9.2026</div>
+      </div>
+    </div>
+
+    <div class="extra-highlights">
+      <div class="highlight-pill"><strong>25+</strong>kaupunkia, joissa Lavly näkyy tunneilla ja pop-upeilla</div>
+      <div class="highlight-pill"><strong>8300+</strong>kävijää päässyt kokemaan pentujoogan tunnelman</div>
+      <div class="highlight-pill"><strong>1600+</strong>karvakamua ollut mukana luomassa hyvää mieltä</div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: KÄVIJÄT -->
+  <section id="kavijat">
+    <div class="section-head">
+      <span class="eyebrow">Kohderyhmä</span>
+      <h2>Pentujoogatunneilla kävijät</h2>
+      <p>Pentujooga puhuttelee laajasti eläinrakkaita, hyvinvoinnista kiinnostuneita ja elämyksiä etsiviä ihmisiä. Erityisesti konsepti kiinnostaa ystäväporukoita, pariskuntia, yritys- ja polttariryhmiä sekä koiranomistajia &mdash; ja kaikkia, jotka kaipaavat arkeen jotakin erilaista, ilahduttavaa ja helposti jaettavaa. Lavlyn pentujooga tarjoaa matalan kynnyksen elämyksen, jossa hyvinvointi, yhdessäolo ja pentujen tuoma ilo yhdistyvät ainutlaatuisella tavalla.</p>
+    </div>
+
+    <div class="audience-grid">
+      <div class="stat-card">
+        <h3>Yleisimmät ikäryhmät</h3>
+        <div class="bar-row">
+          <div class="bar-label"><span>25&ndash;34</span><span>37,4 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:37.4%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>18&ndash;24</span><span>22,9 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:22.9%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>35&ndash;44</span><span>20,7 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:20.7%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>45&ndash;54</span><span>12,6 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:12.6%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>55&ndash;64</span><span>3,9 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:3.9%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>13&ndash;17</span><span>2,1 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:2.1%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>65+</span><span>0,4 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:0.4%"></div></div>
+        </div>
+        <div class="updated-note">Tiedot päivitetty 16.9.2026</div>
+      </div>
+
+      <div class="stat-card">
+        <h3>Sukupuolijakauma</h3>
+        <div class="bar-row">
+          <div class="bar-label"><span>Naiset</span><span>97,3 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:97.3%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Miehet</span><span>2,7 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:2.7%"></div></div>
+        </div>
+        <div class="updated-note">Tiedot päivitetty 16.9.2026</div>
+      </div>
+
+      <div class="audience-quote">
+        &ldquo;Lavlyn yleisö suhtautuu sisältöön tunteella: pennut, lämmin tunnelma ja aito elämys tekevät konseptista helposti lähestyttävän ja vahvasti reaktioita herättävän.&rdquo;
+      </div>
+    </div>
+
+    <!-- SATISFACTION -->
+    <div class="satisfaction-grid">
+      <div class="score-card">
+        <div class="score-big">4.9 <span style="font-size:2rem;">🙂</span></div>
+        <div class="score-sub">Saadun palautteen keskiarvo</div>
+        <div class="score-divider"></div>
+        <div class="score-indicator">89</div>
+        <div class="score-sub">Asiakastyytyväisyysindikaattori</div>
+      </div>
+
+      <div class="dist-card">
+        <h3>Palautteiden jakauma</h3>
+        <div class="dist-bars">
+          <div class="dist-bar"><div class="val">10</div><div class="col" style="height:10%"></div><div class="face">😐</div></div>
+          <div class="dist-bar"><div class="val">82</div><div class="col" style="height:24%"></div><div class="face">🙂</div></div>
+          <div class="dist-bar top"><div class="val">1128</div><div class="col" style="height:100%"></div><div class="face">😄</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div style="margin-top:3.5rem;">
+      <h3 style="font-style:italic; font-size:1.3rem; margin-bottom:1.2rem;">Mitä asiakkaat sanovat</h3>
+      <div class="carousel" id="testimonialCarousel">
+        <div class="testimonial-card"><span class="quote-mark">&ldquo;</span>Eka kerta pentujoogassa, odotukset toteutui. On todellinen hyvän mielen tapahtuma.</div>
+        <div class="testimonial-card"><span class="quote-mark">&ldquo;</span>Ihana konsepti ja valloittavat pennut &mdash; eihän tästä yksinkertaisesti voi olla tykkäämättä!</div>
+        <div class="testimonial-card"><span class="quote-mark">&ldquo;</span>Meillä oli ihana jooga tyttäreni kanssa. Olemme vielä seuraavanakin päivänä hymy kasvoilla, kun vain ajattelemme suloisia pentuja.</div>
+        <div class="testimonial-card"><span class="quote-mark">&ldquo;</span>Ihana kokemus ja tulen varmasti myös uudestaan. Tunnin vetäjät olivat todella mukavia ja ottivat hienosti kaikki huomioon, jotta kaikki saivat helliä ihania vauvoja.</div>
+        <div class="testimonial-card"><span class="quote-mark">&ldquo;</span>Asiakaskohtaaminen oli todella aurinkoista ja lämmintä, tunnelma tilassa oli ihanan rauhallinen. Pennut olivat ihania ja kaikki saivat aikaa sylittelyyn.</div>
+        <div class="testimonial-card"><span class="quote-mark">&ldquo;</span>Sydäntä lämmittävä kokemus, tullaan varmasti uudelleen. Niin mielenterveyttä hoitava ja terapeuttinen tapahtuma, että tällaiset pitäisi saada KELA-korvattaviksi!</div>
+      </div>
+      <div class="carousel-hint">&larr; Selaa lisää &rarr;</div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: MISSÄ JA MITEN -->
+  <section id="missa-ja-miten">
+    <div class="section-head">
+      <span class="eyebrow">Toteutus</span>
+      <h2>Missä ja miten?</h2>
+      <p>Yhteistyön toteutustapoja on monia, ja Lavly on avoin ideoinnille &mdash; katsotaan yhdessä, mikä sopii juuri teidän brändillenne parhaiten.</p>
+    </div>
+
+    <div class="collab-list">
+      <div class="collab-item"><span class="dot"></span>Tunneilla asiakkaille jaettavina tuotteina</div>
+      <div class="collab-item"><span class="dot"></span>Arvontoina Lavlyn some-tileillä</div>
+      <div class="collab-item"><span class="dot"></span>Koirien hyvinvointia tukevina tarvikkeina</div>
+      <div class="collab-item"><span class="dot"></span>Tapahtumatyylisenä päivänä tai kokonaisuutena</div>
+      <div class="collab-item"><span class="dot"></span>Pentujoogatuntien ohjaajille annettavina tuotteina</div>
+      <div class="collab-item open"><span class="dot"></span>Jonain aivan muuna &mdash; olemme avoimia ideoimaan myös uutta!</div>
+    </div>
+
+    <div class="cities-panel">
+      <span class="city-label">Päätoimipisteet</span>
+      <div class="city-row">
+        <span class="city-chip">Tampere</span>
+        <span class="city-chip">Jyväskylä</span>
+        <span class="city-chip">Seinäjoki</span>
+        <span class="city-chip">Oulu</span>
+        <span class="city-chip">Lahti</span>
+        <span class="city-chip">Joensuu</span>
+        <span class="city-chip">Helsinki</span>
+      </div>
+      <span class="city-label" style="display:block; margin-top:1.6rem;">Pop-up-tunnit</span>
+      <div class="city-row">
+        <span class="city-chip popup">Tornio</span>
+        <span class="city-chip popup">Vaasa</span>
+        <span class="city-chip popup">Kuopio</span>
+        <span class="city-chip popup">Pori</span>
+        <span class="city-chip popup">Kokkola</span>
+        <span class="city-chip popup">Rauma</span>
+        <span class="city-chip popup">Turku</span>
+        <span class="city-chip popup">Lappeenranta</span>
+        <span class="city-chip popup">Imatra</span>
+        <span class="city-chip popup">Hämeenlinna</span>
+        <span class="city-chip popup">Mikkeli</span>
+        <span class="city-chip popup">Kotka</span>
+        <span class="city-chip popup">Porvoo</span>
+        <span class="city-chip popup">Järvenpää</span>
+        <span class="city-chip popup">Hyvinkää</span>
+        <span class="city-chip popup">Kouvola</span>
+        <span class="city-chip popup">Lohja</span>
+      </div>
+      <p class="invite-question">Mikä yhteistyötyyli ja kaupunki kiinnostaa eniten juuri teidän brändiänne?</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: AIEMMAT YHTEISTYÖT -->
+  <section id="aiemmat">
+    <div class="section-head">
+      <span class="eyebrow">Referenssit</span>
+      <h2>Aikaisemmat yhteistyöt ja parhaimmat videot</h2>
+      <p>Lavlyn pentujoogan kanssa on helppo ideoida ja järjestää kivoja tempauksia &mdash; tässä muutama poiminta aiemmista yhteistöistä ja niiden näyttökerroista.</p>
+    </div>
+
+    <div class="video-highlights">
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/Da7WqCIqEFL/" target="_blank" rel="noopener">
+            <img src="thumb_muffendy.jpg" alt="Lavly x Muffendy -arvontavideo" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">30,4 t katselua</div>
+          <div class="title">Lavly x Muffendy &mdash; arvonta (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DXhSyPZDG2W/" target="_blank" rel="noopener">
+            <img src="thumb_peten.jpg" alt="Peten koiratarvike -yhteistyövideo" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">26 t katselua</div>
+          <div class="title">Lavly x Peten koiratarvike &mdash; luu-jako-video (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DboMsJ4qgdI/" target="_blank" rel="noopener">
+            <img src="thumb_savd.jpg" alt="Lavly x SavD Clean Drink -yhteistyövlogi" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">20,7 t katselua</div>
+          <div class="title">Lavly x SavD Clean Drink &mdash; yhteistyövlogi (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DZcR2XaKIiD/" target="_blank" rel="noopener">
+            <img src="thumb_hempee.jpg" alt="Hempee &amp; Lavly koirajäätelöyhteistyö -video" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">22,8 t katselua</div>
+          <div class="title">Lavly x Hempee &mdash; koirajäätelöyhteistyö (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DbteRurqSxs/" target="_blank" rel="noopener">
+            <img src="thumb_flowhaus.jpg" alt="Lavly x Flow Haus Helsinki -puppy pilates &amp; matcha" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">21,9 t katselua</div>
+          <div class="title">Lavly x Flow Haus Helsinki &mdash; puppy pilates &amp; matcha tapahtuma (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DaBB97UKJu1/" target="_blank" rel="noopener">
+            <img src="thumb_peten_lelu.jpg" alt="Peten koiratarvike -lelu-video" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">20 t katselua</div>
+          <div class="title">Lavly x Peten koiratarvike &mdash; lelu-video (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DZ5TIq1qm5g/" target="_blank" rel="noopener">
+            <img src="thumb_koirajaatelo.jpg" alt="Lavly x Hempee koirajäätelöyhteistyö -video" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">17,3 t katselua</div>
+          <div class="title">Lavly x Hempee &mdash; koirajäätelöyhteistyö (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DbJUcT9qUmU/" target="_blank" rel="noopener">
+            <img src="thumb_treatiramisu.jpg" alt="Lavly x Trea Tiramisu -video" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">9,4 t katselua</div>
+          <div class="title">Lavly x Trea Tiramisu (2026)</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <a class="ig-thumb" href="https://www.instagram.com/reel/DIBrsgjNyNf/" target="_blank" rel="noopener">
+            <img src="thumb_puhdistamo.jpg" alt="Puhdistamo-arvontavideo" />
+            <span class="play-btn"></span>
+            <span class="ig-badge"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33Zm0 3.5A6.3 6.3 0 1 0 18.3 12 6.3 6.3 0 0 0 12 5.7Zm0 10.4A4.1 4.1 0 1 1 16.1 12 4.1 4.1 0 0 1 12 16.1Zm6.55-10.65a1.47 1.47 0 1 1-1.47-1.47 1.47 1.47 0 0 1 1.47 1.47Z"/></svg></span>
+          </a>
+        </div>
+        <div class="video-caption">
+          <div class="views">11,6 t katselua</div>
+          <div class="title">Puhdistamo &mdash; arvontavideo (2025)</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-style:italic; font-size:1.3rem; margin-bottom:1.2rem;">Muita mieleenpainuvia tempauksia</h3>
+    <div class="carousel campaign-carousel">
+      <div class="campaign-card">
+        <div class="thumb-video">
+          <video src="lavly_brunssi.mp4" controls playsinline></video>
+        </div>
+        <div class="body"><h4>Pentujooga ja brunssi</h4><p>Jooga yhdistettynä rentoon brunssihetkeen.</p></div>
+      </div>
+      <div class="campaign-card">
+        <div class="thumb-video">
+          <video src="lavly_naistenpaiva.mp4" controls playsinline></video>
+        </div>
+        <div class="body"><h4>Naistenpäivän kukka&#8209;spesiaali</h4><p>Teemapäivä kukka&#8209;yhteistyökumppanin kanssa.</p></div>
+      </div>
+      <div class="campaign-card">
+        <div class="thumb-video">
+          <video src="lavly_1v_synttari.mp4" controls playsinline></video>
+        </div>
+        <div class="body"><h4>Lavlyn 1v synttärispesiaali</h4><p>Juhlatunti, joka kokosi yhteistyökumppanit ja asiakkaat yhteen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MIKÄ ON LAVLY -->
+  <section id="mika-on-lavly">
+    <div class="section-head">
+      <span class="eyebrow">Tarina</span>
+      <h2>Mikä on Lavly ja mitä on pentujooga?</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="lede">Lavlyn pentujooga on kolmen yrittäjäkaverin intohimoprojekti. Haluttiin yhdistää lempeä liikunta, lämmin ja iloinen fiilis sekä tietenkin ihanat koirat. Tavoitteena on luoda asiakkaille hetki, joka rentouttaa ja nostaa mielialaa arjen kiireen keskellä.</p>
+        <p class="lede">Lavlyn pentujoogatunnilla pääsee huoltamaan kehoa rauhallisen ja rentouttavan ohjatun joogan parissa &mdash; sekä keventämään mieltä suloisten pentujen temmeltäessä vapaana tilassa.</p>
+        <p class="lede">Lavlyn pentujooga yhdistää hyvinvoinnin, eläinrakkauden ja elämyksellisen sisällön. Tunnit tarjoavat osallistujille ainutlaatuisen hetken pentujen seurassa ja luovat samalla luonnollisesti positiivista, helposti jaettavaa sisältöä. Brändeille Lavly tarjoaa mahdollisuuden näkyä lämpimässä, aidossa ja hyvän mielen ympäristössä.</p>
+      </div>
+      <div class="about-photo">
+        <img src="lavly_team_photo2.jpg" alt="Lavlyn yrittäjätiimi: Ada, Polina ja Katariina pentujen kanssa" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: OTA YHTEYTTÄ -->
+  <section id="yhteystiedot">
+    <div class="contact-panel">
+      <div>
+        <span class="eyebrow" style="color:var(--lila);">Yhteistyö</span>
+        <h2>Kiinnostuitko? Jutellaan lisää.</h2>
+        <p class="lede-white">Kerro meille millainen yhteistyö kiinnostaisi juuri teidän brändiänne &mdash; vastaamme mielellämme ja mietitään yhdessä paras tapa toteuttaa se.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5Z"/></svg></div>
+          <div class="txt"><div class="k">Yhteyshenkilö</div><div class="v">Ada Varvio</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z"/></svg></div>
+          <div class="txt"><div class="k">Puhelin</div><a class="v" href="tel:+358442592003">+358 44 259 2003</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1.4 2 6.6 5.2L18.6 6Zm13.6 2.3-6.2 4.9a1 1 0 0 1-1.2 0L5.6 8.3V18h13.4Z"/></svg></div>
+          <div class="txt"><div class="k">Sähköposti</div><a class="v" href="mailto:lavlytampere@gmail.com">lavlytampere@gmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm7.9 9h-3.05a15.7 15.7 0 0 0-1.2-5.5A8 8 0 0 1 19.9 11ZM12 4.06c.86 1.1 1.86 3 2.1 6.94H9.9c.24-3.9 1.24-5.84 2.1-6.94ZM9.9 13h4.2c-.24 3.9-1.24 5.84-2.1 6.94-.86-1.1-1.86-3-2.1-6.94ZM8.35 5.5A15.7 15.7 0 0 0 7.15 11H4.1a8 8 0 0 1 4.25-5.5ZM4.1 13h3.05a15.7 15.7 0 0 0 1.2 5.5A8 8 0 0 1 4.1 13Zm11.55 5.5a15.7 15.7 0 0 0 1.2-5.5h3.05a8 8 0 0 1-4.25 5.5Z"/></svg></div>
+          <div class="txt"><div class="k">Verkkosivut</div><a class="v" href="https://www.lavly.fi" target="_blank" rel="noopener">www.lavly.fi</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <img src="lavly_logo_new.png" alt="Lavly" class="fl" />
+  <p>Yhteistyö &ndash; mediakortti · Lavly Oy</p>
+  <p style="margin-top:0.5rem;"><a href="https://www.lavly.fi" target="_blank" rel="noopener" style="color:var(--lila-deep); font-weight:700; text-decoration:none;">www.lavly.fi</a></p>
+</footer>
+
+<script>
+  function toggleMenu(btn) {
+    btn.classList.toggle('open');
+    document.getElementById('navDrawer').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.querySelector('.hamburger').classList.remove('open');
+    document.getElementById('navDrawer').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    const navWrap = document.querySelector('.nav-wrap');
+    if (!navWrap.contains(e.target)) closeMenu();
+  });
+</script>
+</body>
+</html>
